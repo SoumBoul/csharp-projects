@@ -4,9 +4,23 @@ This repository brings together three C# desktop application projects.
 
 ## Projects
 
-- `dentist-project`: Dental clinic management system built with C# Windows Forms and SQL Server.
-- `product-management`: Product and sales management desktop application built with C# Windows Forms and SQL Server.
-- `driving-licence-project`: Driving licence management application built with C# and .NET.
+### Dentist Project
+
+Dental clinic management system built with C# Windows Forms and SQL Server.
+
+![Dentist Project](dentist-project/ScreenShots/Database.png)
+
+### Product Management
+
+Product and sales management desktop application built with C# Windows Forms and SQL Server.
+
+![Product Management](product-management/Resources/People%20400.png)
+
+### Driving Licence Project
+
+Driving licence management desktop application built with C# and .NET.
+
+![Driving Licence Project](driving-licence-project/Projet_Driving_Licence/Resources/Local%20Driving%20License%20512.png)
 
 ## Structure
 
