@@ -1,0 +1,50 @@
+using System;
+using System.Collections.Generic;
+
+
+class TaskScheduling
+{
+    static public Queue<int> InterleaveQueue(Queue<int> queue)
+    {
+        int total = queue.Count;
+        int firsthalf = queue.Count / 2;
+        int secondhalf = total - firsthalf;
+
+        Queue<int> half1 = new Queue<int>(firsthalf);
+        Queue<int> half2 = new Queue<int>(secondhalf);
+
+        for (int i = 0; i < firsthalf; i++)
+        {
+            half1.Enqueue(queue.Dequeue());
+        }
+        for (int i = 0; i < secondhalf; i++)
+        {
+            half2.Enqueue(queue.Dequeue());
+        }
+
+
+        for (int i = 0; i < total; i++)
+        {
+            if (i % 2 == 0)
+                half1.Enqueue(half1.Dequeue());
+            else
+                half1.Enqueue(half2.Dequeue());
+        }
+
+
+
+        return half1;
+
+    }
+    static void Main()
+    {
+        // 1 2 3 2 1
+        Queue<int> queue = new Queue<int>(new int[] { 1, 2, 3, 4, 5,6 });
+        var x = InterleaveQueue(queue);
+        Console.Write("Queue after InterleaveQueue: \n" + string.Join(",", x));
+
+
+
+        Console.ReadKey();
+    }
+}

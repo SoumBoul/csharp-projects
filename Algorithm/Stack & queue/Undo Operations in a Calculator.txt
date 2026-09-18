@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    public
+    static void Main()
+    {
+        Stack<int> undo = new Stack<int>();
+        int button = 4;
+
+        undo.Push(1 * 1);
+        undo.Push(4 + 3);
+        undo.Push(80 - 40);
+
+        Undo(button, undo);
+
+
+    }
+
+    static public void Undo(int button, Stack<int> calculator)
+    {
+
+        for (int i = 0; i < button; i++)
+        {
+            Console.WriteLine($"Undo:  {calculator.Pop()}");
+            if (calculator.Count == 0) return;
+            Console.WriteLine($"Current Operation:  {calculator.Peek()}");
+
+        }
+
+
+
+    }
+
+
+}

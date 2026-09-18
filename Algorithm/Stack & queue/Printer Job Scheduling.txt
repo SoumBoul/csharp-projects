@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    public
+    static void Main()
+    {
+        Queue<string> printer = new Queue<string>();
+        ProcessPrinterJobs(printer);
+    }
+
+    static public void ProcessPrinterJobs(Queue<string> printer)
+    {
+        printer.Enqueue("Google Jobs Scheduling");
+        printer.Enqueue("Amazon Job Scheduling");
+        printer.Enqueue("Evalua Job Scheduling");
+        printer.Enqueue("Microsoft job Scheduling");
+
+        while (printer.Count > 0)
+
+            Console.WriteLine($"Document: {printer.Dequeue()}");
+
+
+
+    }
+
+
+}

@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Stack<string> BackTraking = new Stack<string>();
+
+        BackTraking.Push("Go to gaz station ");
+        BackTraking.Push("Go to super Market");
+        BackTraking.Push("Go to Work");
+        BackTraking.Push("Go to cafe");
+        BackTraking.Push("Go home");
+
+        Console.WriteLine("BackTraking...");
+        while (BackTraking.Count > 0)
+        {
+            Console.WriteLine(BackTraking.Pop());
+        }
+        Console.WriteLine("Back to start");
+
+
+        Console.ReadKey();
+    }
+}

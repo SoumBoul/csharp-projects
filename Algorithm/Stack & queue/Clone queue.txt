@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+
+
+class Program
+{
+    static Queue<int> CloneQueue(Queue<int> queue, Queue<int> clone, int count)
+    {
+
+        if (count == 0) return clone;
+
+
+        int front = queue.Dequeue();
+
+
+        clone.Enqueue(front);
+        queue.Enqueue(front);
+        CloneQueue(queue, clone, count - 1);
+
+        return clone;
+    }
+
+
+    static void Main()
+    {
+        Queue<int> queue = new Queue<int>(new[] { 1, 2, 3, 4 });
+        Queue<int> clone = new Queue<int>();
+        int count = 4;
+        Queue<int> clonedQueue = CloneQueue(queue, clone, count);
+        Console.WriteLine(string.Join(", ", clonedQueue)); // Output: 1, 2, 3, 4
+        Console.Write(string.Join(", ", queue)); // Output: 1, 2, 3, 4
+        Console.ReadKey();
+
+    }
+}
+

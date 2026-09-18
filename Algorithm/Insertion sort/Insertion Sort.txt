@@ -1,0 +1,78 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
+using System.Security.Cryptography;
+
+
+namespace InsertionSort
+{
+    internal class Program
+    {
+        static int comparisons = 0;
+        static int Shifts = 0;
+        static void InsertionSort(int[] arr)
+        {
+            //1, 2, 3, 4, 6, 7, 5, 8, 9
+            int key = 0;
+            
+            for (int i = 1; i < arr.Length; i++)
+            {
+                key = arr[i];
+                int j = i - 1;
+                comparisons++;
+
+
+                while (j>=0)
+                {
+                    if (arr[j] > key)
+                    {
+                        arr[j + 1] = arr[j];
+
+
+                        j--;
+
+                        Shifts++;
+                    }
+
+                    else break;
+                    
+                }
+
+                arr[j+1] = key;
+
+            }
+           
+
+        }
+
+            
+        
+       
+        static void Main(string[] args)
+            {
+                int[]  arr = { 1, 2, 3, 4, 6, 7, 5, 8, 9 };
+
+                Console.WriteLine("\nOriginal Array\n:");
+                foreach (var x in arr)
+                {
+                    Console.Write(x + " ");
+                }
+                InsertionSort(arr);
+
+                Console.WriteLine("\nArray After insertion Sort:\n");
+                foreach (var x in arr)
+                {
+                    Console.Write(x + " ");
+                }
+            Console.WriteLine("\n");
+
+            Console.WriteLine($"\n{comparisons} comparisons ");
+
+            Console.WriteLine($"\n{Shifts} Shifts ");
+
+        }
+        }
+    
+}
+

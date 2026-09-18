@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+
+
+class Program
+{
+
+    static Queue<int> MergeTwoSortedQueue(Queue<int> queue1, Queue<int> queue2)
+    {
+
+        Queue<int> sortedQueue = new Queue<int>();
+
+
+        while (queue1.Count > 0 && queue2.Count > 0)
+        {
+            if (queue1.Peek() < queue2.Peek())
+            {
+                sortedQueue.Enqueue(queue1.Dequeue());
+
+            }
+            else
+            {
+                sortedQueue.Enqueue(queue2.Dequeue());
+
+            }
+
+        }
+
+        while (queue1.Count > 0)
+        {
+            sortedQueue.Enqueue(queue1.Dequeue());
+
+
+        }
+        while (queue2.Count > 0)
+        {
+            sortedQueue.Enqueue(queue2.Dequeue());
+
+
+        }
+
+
+        return sortedQueue;
+
+
+
+
+
+    }
+
+
+    static void Main()
+    {
+        Queue<int> queue1 = new Queue<int>(new[] { 1, 3, 5, 9 });
+        Queue<int> queue2 = new Queue<int>(new[] { 2, 4, 6, 8, 10 });
+        Queue<int> MergeTowSortedQueue = MergeTwoSortedQueue(queue1, queue2);
+        Console.WriteLine(string.Join(", ", MergeTowSortedQueue)); // Output: 3, 4, 5, 1, 2
+        Console.ReadKey();
+    }
+}

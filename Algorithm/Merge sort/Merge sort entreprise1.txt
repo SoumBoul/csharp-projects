@@ -1,0 +1,103 @@
+using System;
+
+namespace InsertionSort
+{
+    internal class Program
+    {
+        static int comparisons = 0;
+        static int copies = 0; // (MergeSort fait surtout des copies, pas des "shifts")
+
+        static void MergeSort(int[] arr, int left, int right)
+        {
+            if (right <= left)
+                return;
+
+            int mid = left + (right - left) / 2;
+
+            MergeSort(arr, left, mid);
+            MergeSort(arr, mid + 1, right);
+            Merge(arr, left, mid, right);
+        }
+
+        static void Merge(int[] arr, int left, int mid, int right)
+        {
+            int leftLength = mid - left + 1;
+            int rightLength = right - mid;
+
+            int[] leftArray = new int[leftLength];
+            int[] rightArray = new int[rightLength];
+
+            // Copy left part
+            for (int i = 0; i < leftLength; i++)
+            {
+                leftArray[i] = arr[left + i];
+                copies++;
+            }
+
+            // Copy right part
+            for (int j = 0; j < rightLength; j++)
+            {
+                rightArray[j] = arr[mid + 1 + j];
+                copies++;
+            }
+
+            int li = 0;      // index in leftArray
+            int rj = 0;      // index in rightArray
+            int k = left;    // index in arr
+
+            // Merge back to arr (stable: <= choisit la gauche en cas d'égalité)
+            while (li < leftLength && rj < rightLength)
+            {
+                comparisons++;
+                if (leftArray[li] <= rightArray[rj])
+                {
+                    arr[k] = leftArray[li];
+                    li++;
+                }
+                else
+                {
+                    arr[k] = rightArray[rj];
+                    rj++;
+                }
+                copies++;
+                k++;
+            }
+
+            // Copy remaining left
+            while (li < leftLength)
+            {
+                arr[k] = leftArray[li];
+                li++;
+                k++;
+                copies++;
+            }
+
+            // Copy remaining right
+            while (rj < rightLength)
+            {
+                arr[k] = rightArray[rj];
+                rj++;
+                k++;
+                copies++;
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            int[] deliveryTimes = { 45, 12, 89, 33, 12, 90, 67, 21, 10, 5 };
+
+            Console.WriteLine("Original Array:");
+            foreach (var x in deliveryTimes) Console.Write(x + " ");
+
+            int end = deliveryTimes.Length - 1;
+            MergeSort(deliveryTimes, 0, end);
+
+            Console.WriteLine("\n\nArray After Merge Sort:");
+            foreach (var x in deliveryTimes) Console.Write(x + " ");
+
+            Console.WriteLine("\n");
+            Console.WriteLine($"{comparisons} comparisons");
+            Console.WriteLine($"{copies} copies");
+        }
+    }
+}

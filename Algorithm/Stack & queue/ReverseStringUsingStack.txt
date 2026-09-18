@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Tests
+{
+    internal class Program
+    {
+        static Stack<char> ReverseString(string text)
+        {
+
+            Stack<char> reverse = new Stack<char>();
+            foreach(char c in text)
+            {
+                reverse.Push(c);
+            }
+
+
+            return reverse;
+
+
+       
+        }
+        static void Main(string[] args)
+        {
+            string text= "Hello";
+           Stack<char> reverseString= ReverseString(text);
+            Console.WriteLine(string.Join("",reverseString));
+        }
+
+    }
+}

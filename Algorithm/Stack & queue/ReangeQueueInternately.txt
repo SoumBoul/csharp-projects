@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+
+class Program
+{
+
+    static Queue<int> RearangeQueueAlternately(Queue<int> queue)
+    {
+
+        int midQueue = queue.Count / 2;
+        int endQueue = queue.Count - midQueue;
+
+        Queue<int> q1 = new Queue<int>(midQueue);
+        Queue<int> q2 = new Queue<int>(endQueue);
+
+        Queue<int> result = new Queue<int>();
+
+        for (int i = 0; i < midQueue; i++)
+        {
+            q1.Enqueue(queue.Dequeue());
+        }
+        foreach (var item in queue.Reverse())
+        {
+            q2.Enqueue(item);
+
+        }
+        queue.Clear();
+
+        while (q1.Count > 0 && q2.Count > 0)
+        {
+
+            queue.Enqueue(q1.Dequeue());
+            queue.Enqueue(q2.Dequeue());
+
+
+        }
+        while (q1.Count > 0)
+        {
+            queue.Enqueue(q1.Dequeue());
+        }
+        while (q2.Count > 0)
+        {
+            queue.Enqueue(q2.Dequeue());
+        }
+
+
+
+
+        return queue;
+    }
+
+
+    static void Main()
+    {
+        Queue<int> queue = new Queue<int>(new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 });
+
+        Queue<int> implementQueue = RearangeQueueAlternately(queue);
+
+        Console.Write(string.Join(",", implementQueue));
+
+
+        Console.ReadKey();
+    }
+}

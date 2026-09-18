@@ -1,0 +1,66 @@
+//int[] arr = { 9, 4, 7, 3, 8, 2, 6, 1 };
+Écris une fonction qui applique Selection Sort uniquement sur les 5 premiers éléments
+
+Le reste du tableau ne doit pas être modifié
+
+Résultat attendu (exemple) :
+
+yaml
+Copier le code
+Avant : 9 4 7 3 8 2 6 1  
+Après : 3 4 7 8 9 2 6 1   (seulement les 5 premiers sont triés)//
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    internal class Program
+    {
+        public static void SelectionSort(int []arr)
+        {
+            //int[] arr = { 9, 4, 7, 3, 8, 2, 6, 1 };
+
+           
+            int j = 0;
+            for (int i= 0; i< arr.Length -1  ;i++)
+            {
+                int min = i;
+
+                for ( j= i+1; j<5  ; j++)
+                {
+                    if (arr[j]< arr[min] )
+                    {
+                       min = j;   
+                    }
+                }
+
+                int temp = arr[min];
+                arr[min] = arr[i];
+                arr[i] = temp;
+
+            }
+
+
+
+
+
+        }
+        static void Main(string[] args)
+        {
+
+
+            int[] arr = { 9, 4, 7, 3, 8, 2, 6, 1 };
+
+            SelectionSort(arr);
+            foreach (int r in arr)
+            {
+                Console.WriteLine(r);
+            }
+        }
+    }
+}
+

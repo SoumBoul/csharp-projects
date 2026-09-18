@@ -1,0 +1,50 @@
+using System;
+using System.Collections.Generic;
+
+
+class TaskScheduling
+{
+    static public Queue<int> RotateQueue(Queue<int> queue, int K)
+    {
+
+        Queue<int> half1 = new Queue<int>(K);
+        Queue<int> half2 = new Queue<int>();
+        Queue<int> Result = new Queue<int>();
+        int total = queue.Count - K;
+
+        for (int i = 0; i < K; i++)
+        {
+            if (queue.Count > 0)
+                half1.Enqueue(queue.Dequeue());
+           
+
+        }
+
+        for (int i = 0; i < total; i++)
+        {
+
+            half2.Enqueue(queue.Dequeue());
+
+        }
+        while (half1.Count > 0)
+        {
+            half2.Enqueue(half1.Dequeue());
+        }
+
+
+        return half2;
+
+    }
+    static void Main()
+    {
+        // 1 2 3 2 1
+        int K = 6;
+        Queue<int> queue = new Queue<int>(new int[] { 1, 2, 3, 4, 5 });
+        var rotate = RotateQueue(queue, K);
+        Console.Write("Rotate Queue: \n" + string.Join(",", rotate));
+
+
+
+        Console.ReadKey();
+    }
+}

@@ -1,0 +1,67 @@
+using System;
+
+
+namespace InsertionSort
+{
+    internal class Program
+    {
+       
+        static public void SelectionSort(int[] arr)
+        {
+            //int[] arr = { 5, 4, 3, 2, 1 };
+
+            for (int i = 0; i < arr.Length -1; i++)
+            {
+                int MinIndex = i;
+               
+                for( int j=i+1 ;j< arr.Length;j++)
+                {
+                   
+                    if(arr[j] < arr[MinIndex])
+                    {
+                        MinIndex = j;
+                       
+
+                        
+                    }
+
+                   
+                }
+                // this if statment avoid doing another for loop if one part of array is sorted 
+                if (MinIndex != i)
+                {
+                    int temp = arr[i];
+                    arr[i] = arr[MinIndex];
+                    arr[MinIndex] = temp; ;
+                }
+
+              
+
+
+            }
+
+        }
+            static void Main(string[] args)
+            {
+                int[] arr = { 5, 4, 3, 2, 1 };
+
+                Console.WriteLine("\nOriginal Array\n:");
+                foreach (var x in arr)
+                {
+                    Console.Write(x + " ");
+                }
+                  SelectionSort(arr);
+
+                Console.WriteLine("\nArray After  Selection Sort:");
+                foreach (var x in arr)
+                {
+                    Console.Write(x + " ");
+                }
+
+           
+
+        }
+        }
+    
+}
+

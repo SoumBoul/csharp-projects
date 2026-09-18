@@ -1,0 +1,41 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    public
+    static void Main()
+    {
+        Stack<int> binary = new Stack<int>();
+        int num = 360;
+
+        binary = ConvertDecimalToBinary(num);
+
+        for (int i = binary.Count; i > 0; i--)
+        {
+            Console.Write(binary.Pop());
+        }
+
+
+    }
+
+    static public Stack<int> ConvertDecimalToBinary(int num)
+    {
+        Stack<int> binary = new Stack<int>();
+        while (num > 0)
+        {
+            if (num == 0)
+                return binary;
+
+            int Result = num / 2;
+            int Reminder = num % 2;
+
+            num = Result;
+            binary.Push(Reminder);
+        }
+
+        return binary;
+    }
+
+
+}
